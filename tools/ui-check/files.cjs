@@ -1,0 +1,40 @@
+// The diagram kept by the browser, saved to a file and opened from one; the examples.
+const { chromium } = require(process.env.PLAYWRIGHT); const fs = require('fs'); const os = require('os'); const path = require('path');
+(async () => {
+  const b = await chromium.launch({ executablePath: process.env.CHROME });
+  const ctx = await b.newContext({ viewport: { width: 1180, height: 900 }, acceptDownloads: true }); const p = await ctx.newPage(); const errs = [];
+  await p.addInitScript(() => { delete window.showSaveFilePicker; }); // here a file is saved as a download; the window of the system is not tried
+  p.on('pageerror', e => errs.push(e.message));
+  const url = 'file://' + path.resolve(__dirname, '../../dist/index.html'), shot = async n => { if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/files-${n}.png` }); };
+  const count = async () => [await p.locator('.obj.authored').count(), await p.locator('.arrow').count()];
+  const file = async item => { await p.locator('#file-menu').click(); await p.waitForTimeout(100); if (item) { await p.locator('#menu button', { hasText: item }).click(); await p.waitForTimeout(200); } };
+  await p.goto(url); await p.waitForTimeout(300);
+  console.log('1 first visit, the example: objects, arrows', await count()); await shot(1);
+  await file(null); console.log('2 the menu', await p.locator('#menu > *').allTextContents()); await shot(2); await p.keyboard.press('Escape');
+  await file('New'); console.log('3 new', await count());
+  await p.reload(); await p.waitForTimeout(300); console.log('4 after a reload, still empty (not the example again)', await count());
+  const first = path.resolve(__dirname, '../../tests/files/format-1.json'); await p.locator('#file-open').setInputFiles(first); await p.waitForTimeout(300); console.log('5 a file opened', await count());
+  await p.keyboard.press('Control+z'); await p.waitForTimeout(100); console.log('6 undone', await count()); await p.keyboard.press('Control+Shift+z'); await p.waitForTimeout(100);
+  await file('New'); console.log('6a new, nothing to lose: no question', await p.locator('#ask').isHidden(), await count()); await p.keyboard.press('Control+z'); await p.waitForTimeout(100);
+  await p.locator('.add[data-side=points]').click(); await p.waitForTimeout(450); await p.locator('.examples').click(); await p.waitForTimeout(150); await p.locator('.sizes [data-keys~="c2"]').click(); await p.locator('.item[data-key="c2"]').click(); await p.waitForTimeout(250);
+  await file('New'); console.log('6b new after a change: asks', await p.locator('#ask-text').textContent(), await p.locator('#ask button:visible').allTextContents()); await shot(5);
+  await p.locator('#ask-no').click(); console.log('6c cancel', await count());
+  await p.reload(); await p.waitForTimeout(300); await file('New'); console.log('6d after a reload it still asks', !(await p.locator('#ask').isHidden())); await p.locator('#ask-no').click();
+  const [d0] = await Promise.all([p.waitForEvent('download'), (async () => { await file('New'); await p.locator('#ask-yes').click(); })()]); await p.waitForTimeout(200); console.log('6e save and go on:', d0.suggestedFilename(), await count());
+  await p.keyboard.press('Control+z'); await p.waitForTimeout(100); await file('New'); console.log('6f back to what was saved, new: no question', await p.locator('#ask').isHidden(), await count()); await p.keyboard.press('Control+z'); await p.waitForTimeout(100);
+  await p.locator('.obj.authored .frame').last().click({ position: { x: 20, y: 70 } }); await p.waitForTimeout(100); await p.keyboard.press('Delete'); await p.waitForTimeout(100);
+  await file('New'); await p.locator('#ask-other').click(); await p.waitForTimeout(100); console.log('6g do not save', await count()); await p.keyboard.press('Control+z'); await p.waitForTimeout(100);
+  const [dl] = await Promise.all([p.waitForEvent('download'), file('Save')]); const saved = path.join(os.tmpdir(), 'fd-saved.json'); await dl.saveAs(saved);
+  const text = fs.readFileSync(saved, 'utf8'); console.log('7 saved as', dl.suggestedFilename(), text.length, 'characters;', JSON.parse(text).objects.length, 'objects');
+  await file('New'); await p.locator('#file-open').setInputFiles(saved); await p.waitForTimeout(300); console.log('8 opened again', await count());
+  await p.reload(); await p.waitForTimeout(300); console.log('9 after a reload, kept', await count());
+  const bad = path.join(os.tmpdir(), 'fd-bad.json'); fs.writeFileSync(bad, '{"hello":1}'); await p.locator('#file-open').setInputFiles(bad); await p.waitForTimeout(300);
+  console.log('10 not a diagram:', await p.locator('#status').textContent(), '| unchanged', await count()); await shot(3);
+  fs.writeFileSync(bad, text.replace('"version": 1', '"version": 7')); await p.locator('#file-open').setInputFiles(bad); await p.waitForTimeout(300);
+  console.log('11 newer:', await p.locator('#status').textContent());
+  const kept = path.resolve(__dirname, '../../tests/files/format-1.json'); await p.locator('#file-open').setInputFiles(kept); await p.waitForTimeout(400);
+  console.log('12 the kept file of format 1', await count()); await shot(4);
+  await p.locator('.add[data-side=parts]').click(); await p.waitForTimeout(450); console.log('13 an empty drawing offers:', await p.locator('.examples').textContent());
+  await p.locator('.examples').click(); await p.waitForTimeout(150); console.log('   and the panel is called:', await p.locator('#library-title').textContent());
+  console.log('errors', errs); await b.close();
+})();

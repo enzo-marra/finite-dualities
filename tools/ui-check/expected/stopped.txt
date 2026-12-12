@@ -1,0 +1,4 @@
+1 two lattices of 64 elements: rows 2
+2 an arrow between them: arrows 2
+3 the panel says that the search was stopped: 2 times; Homomorphism 1 of the first 35 found
+errors []

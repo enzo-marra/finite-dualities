@@ -1,0 +1,14 @@
+{
+  "name": "app-2026-finite-dualities",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/core.test.ts && node tests/maps.test.ts && node tests/edit.test.ts && node tests/arrows.test.ts && node tests/file.test.ts && node tests/units.test.ts",
+    "build": "node tools/build.mjs",
+    "check": "tsc -p .",
+    "ui": "node tools/ui-check/run.cjs",
+    "release": "sh tools/release.sh"
+  }
+}

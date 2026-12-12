@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finite dualities</title>
+<style>
+/*FONTS*/
+/*CSS*/
+</style>
+</head>
+<body>
+<main>
+  <header class="bar">
+    <h1>Finite dualities</h1>
+    <button type="button" id="file-menu" aria-haspopup="menu">File</button>
+    <button type="button" id="props-toggle" aria-pressed="false">Properties</button>
+    <button type="button" id="undo" disabled>Undo</button>
+    <button type="button" id="redo" disabled>Redo</button>
+  </header>
+  <div id="status" role="status" aria-live="polite"></div>
+  <div id="stage">
+    <svg id="surface" role="group" aria-label="The diagram and its image"></svg>
+    <input id="inline" type="text" hidden autocomplete="off" spellcheck="false" aria-label="Name">
+    <div id="menu" role="menu" hidden></div>
+    <input id="file-open" type="file" hidden>
+  </div>
+</main>
+<section id="props" aria-labelledby="props-title" hidden>
+  <header id="props-bar"><h2 id="props-title">Properties</h2><button type="button" id="props-close" aria-label="Close">×</button></header>
+  <div id="props-body" aria-live="polite"></div>
+</section>
+<div id="ask" class="veil" hidden>
+  <div class="panel small" role="alertdialog" aria-labelledby="ask-text">
+    <p id="ask-text"></p>
+    <div class="row"><button type="button" id="ask-no">Cancel</button><button type="button" id="ask-other" hidden></button><button type="button" id="ask-yes">Replace</button></div>
+  </div>
+</div>
+<div id="about" class="veil" hidden>
+  <div class="panel" role="dialog" aria-labelledby="about-title">
+    <header><h2 id="about-title">Finite dualities</h2><button type="button" id="about-close">Close</button></header>
+    <div id="about-body"></div>
+  </div>
+</div>
+<div id="library" class="veil" hidden>
+  <div class="panel" role="dialog" aria-labelledby="library-title">
+    <header><h2 id="library-title"></h2><button type="button" id="library-close">Close</button></header>
+    <div id="library-body"></div>
+  </div>
+</div>
+<!--SCRIPT-->
+</body>
+</html>

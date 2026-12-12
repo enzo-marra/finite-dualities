@@ -1,0 +1,9 @@
+1 [ 'Alg𝜆[L,2]', 'L' ] [ 'A:computed', 'B:authored' ]
+2 moved image point: -38 -48 [ 'A:computed', 'B:authored' ]
+3 after adding a point: [ 'P', 'Pre[P,2]' ] [ 'A:authored', 'B:computed' ] lattice now 8 | 
+4 undo: [ 'Alg𝜆[L,2]', 'L' ] 5
+5 lattice edited: [ 'Alg𝜆[M,2]', 'M' ] [ 'A:computed', 'B:authored' ] points now 1
+6 ask: true Replace Alg𝜆[M,2] with a copy of L?
+  replaced: [ 'L', 'Pre[L,2]' ] [ 'A:authored', 'B:computed' ] image size 8
+7 duplicate: ask false rows 3
+errors []

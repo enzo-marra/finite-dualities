@@ -1,0 +1,6 @@
+elements 3 image 3 | PPre[P,2]Is a posetIs distributive×Is discreteIs Boolean×The unit is an isomorphismShowThe unit is an isomorphism×
+labels [ 'a', 'b', 'c' ]
+labels [ 'x', 'b', 'c' ]
+paste over the other half ground: [ 'P', 'Pre[P,2]', 'P', 'Pre[P,2]' ]
+after 2 undo: rows 1 labels [ 'a', 'b', 'c' ]
+errors []

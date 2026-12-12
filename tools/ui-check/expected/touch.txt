@@ -1,0 +1,5 @@
+1 a tap selects: selected 1 tools 4
+2 an element dragged: moved true the others stay true page not moved true
+3 the selected drawing dragged: moved true page not moved true
+4 the ground dragged: the page moves true
+errors []

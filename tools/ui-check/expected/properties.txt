@@ -1,0 +1,14 @@
+1 closed at first: true
+2 open, basic questions asked: true | Alg𝜆[L,2]LIs a posetIs distributive×Is discreteIs Boolean×The unit is an isomorphismThe unit is an isomorphismShow×
+3 witness marked on 3 elements
+4 at first: nothing to add 0
+  dropped: 2 asked | Alg𝜆[L,2]LIs a posetIs distributive×The unit is an isomorphismThe unit is an isomorphismShow×Add a question…Is discrete / is Boolean | to add: [ 'Is discrete / is Boolean' ]
+  asked again: 3 asked, the last one Is discreteIs Boolean×
+5 after removing an element: Alg𝜆[L,2]LIs a posetIs distributive×The unit is an isomorphismThe unit is an isomorphismShow×Is discreteIs Boolean×
+6 moved by -100 -112
+7 follows the selection: PPre[P,2]Is a posetIs distributive×The unit is an isomorphismShowThe unit is an isomorphism×Is discreteIs Boolean×
+  nothing selected: visible false
+8 closed stays closed: true
+  from the menu: true
+9 not a lattice: The drawing M is not a lattice: two elements have no join | MIs a lattice: two elements have no join
+errors []

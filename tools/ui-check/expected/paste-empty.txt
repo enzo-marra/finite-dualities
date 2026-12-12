@@ -1,0 +1,4 @@
+ask: true Replace L with a copy of P?
+rows 2 [ 'P', 'Pre[P,2]', 'P', 'Pre[P,2]' ] undo ->
+rows 2 [ 'P', 'Pre[P,2]', 'L' ] []
+errors []

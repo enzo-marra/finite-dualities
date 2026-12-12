@@ -1,0 +1,22 @@
+1 first visit, the example: objects, arrows [ 2, 2 ]
+2 the menu [ 'New', 'Open…', 'Save…', 'About Finite dualities' ]
+3 new [ 0, 0 ]
+4 after a reload, still empty (not the example again) [ 0, 0 ]
+5 a file opened [ 4, 7 ]
+6 undone [ 0, 0 ]
+6a new, nothing to lose: no question true [ 0, 0 ]
+6b new after a change: asks Save the diagram first? [ 'Cancel', 'Don’t save', 'Save' ]
+6c cancel [ 5, 7 ]
+6d after a reload it still asks true
+6e save and go on: finite-dualities.json [ 0, 0 ]
+6f back to what was saved, new: no question true [ 0, 0 ]
+6g do not save [ 0, 0 ]
+7 saved as finite-dualities.json 2677 characters; 4 objects
+8 opened again [ 4, 7 ]
+9 after a reload, kept [ 4, 7 ]
+10 not a diagram: This file is not a diagram of Finite dualities. | unchanged [ 4, 7 ]
+11 newer: This file was written by a newer version of Finite dualities.
+12 the kept file of format 1 [ 4, 7 ]
+13 an empty drawing offers: Small lattices
+   and the panel is called: Small lattices
+errors []

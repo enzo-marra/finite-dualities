@@ -1,0 +1,26 @@
+1 new arrow: {"arrows":["f(sel)","f *"],"count":"","says":""} | f: 0>0 1>0 2>0 | f*: 0>0 1>0 2>4
+2 picked: 1 its connector 1
+  f(1) = 1: {"arrows":["f(sel)","f *"],"count":"","says":""} | f: 0>0 1>1 2>0 | f*: 0>0 1>1 2>4
+3 f(0) = 1: {"arrows":["f(bad)(sel)"],"count":"","says":"The arrow f is not monotone"} marked 2 images 0
+4 next: {"arrows":["f(sel)","f *"],"count":"","says":""} | f: 0>0 1>0 2>0
+  by the keys: different arrows seen 5 | now 
+  back: 
+5 picked in Pre[Q,2]: ["f","f *(sel)"]
+  after the change: {"arrows":["f *(sel)","f"],"count":"","says":""} | stored now: [ 'f *' ]
+  next among the homomorphisms: {"arrows":["f *(sel)","f"],"count":"","says":""} | f* : 0>0 1>0 2>4 | f: 0>0 1>0 2>0
+5b dragging: band visible picked 1
+  dropped on the top of Q: 0>0 1>0 2>0 -> 0>0 1>0 2>1 ["f(sel)","f *"]
+  dropped nowhere: unchanged true picked 0
+5c questions: [
+  'Is surjectiveIs injective×',
+  'Reflects the orderIs surjective×',
+  'Is injectiveIs an epimorphism of distributive lattices×'
+]
+  witness marked on 2 elements
+  the image stepped from the panel: ["f *(sel)","f"] | 
+6 all undone: rows 0 arrows 0
+  redone: arrows 2
+  Escape: picked 0 selected 1
+  Escape: selected 0
+7 renamed: ["u *(sel)","u"]
+errors []

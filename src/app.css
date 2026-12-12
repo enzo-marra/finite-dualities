@@ -1,0 +1,235 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #151a1c);
+  --ink: light-dark(#1d1d1b, #e6e3dc);
+  --accent: light-dark(#1c5668, #74b6c6);
+  --muted: light-dark(#787878, #9b9b9b);
+  --edge: light-dark(#a9b3b6, #5f6b6f); /* the border of every frame */
+  --alert: light-dark(#a3542e, #dea283); /* rust: what is not as it should be. Not an error of the user: a fact, said without shouting */
+  --rule: light-dark(#d9d9d6, #33393b);
+  --wash: light-dark(#f4f6f6, #1c2326);
+  --serif: "TeX Gyre Bonum", "Bonum Math", "Bookman Old Style", Georgia, serif;
+  --sans: "Fira Sans", "Bonum Math", "Helvetica Neue", Arial, sans-serif; /* symbols Fira has not come from Bonum Math */
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+/*
+ * Type. Fira Sans is the voice of the app: every word of the interface. Bonum is mathematics only: names of objects
+ * and arrows, labels of elements, formulas (also inside a sentence: .tm). Words come in three sizes: 13 (small
+ * labels), 15 (sentences and controls), 20 (the title). Names on the surface are 20, labels of elements 18.
+ */
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); font-variant-numeric: lining-nums; }
+main { max-width: 1140px; margin: 0 auto; padding: 14px 16px 60px; }
+header.bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+h1 { font: 600 26px/1.2 var(--sans); margin: 0 auto 0 0; }
+.bar button { font: 16px var(--sans); background: var(--bg); border: 1px solid var(--rule); border-radius: 7px; min-height: 40px; padding: 0 15px; cursor: pointer; }
+.bar button:disabled { color: var(--muted); cursor: default; opacity: .6; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* terms */
+.tv { font-style: italic; }
+.tg { font-family: "Bonum Math", var(--serif); font-style: normal; } /* Greek variables: the italic Greek of the mathematics font, not slanted again */
+.tm, i.tv { font-family: var(--serif); font-size: 1.1em; }
+.tm i.tv, .tm .tm { font-size: 1em; }
+.tm .tc { font-size: .91em; }
+.tc { font-family: var(--sans); font-style: normal; }
+sub.tsub, sup.tsup { font-size: 72%; line-height: 0; margin-left: .06em; }
+.tstar { margin-left: .1em; position: relative; top: -.14em; }
+sub.tsub.under { margin-left: calc((.06em - .1em - .44em) / .72); } /* under the star: back by its width (0.44 em in Bonum) and the room before it */
+
+/* the surface */
+#surface { width: 100%; height: auto; display: block; font-family: var(--serif); }
+.half { fill: var(--wash); }
+.side { font: 600 17px var(--sans); fill: var(--accent); }
+.obj { cursor: pointer; }
+/* Frames. Every drawing has the same frame, always. Its border says one thing only: accent and thicker, this is the
+   drawing acted on (the selection; the target under the pointer while an arrow is made). No dashes, no other colour. */
+.frame { fill: var(--bg); stroke: var(--edge); stroke-width: 1; }
+.obj.sel .frame { stroke: var(--accent); stroke-width: 2.4; }
+.title.name { cursor: text; }
+.title { font-size: 20px; fill: var(--ink); }
+.empty { font-size: 30px; fill: var(--muted); }
+.edge { stroke: var(--muted); stroke-width: 1.3; }
+.edge.eq { stroke-width: 1.2; } /* equivalent points: a double line (two of these), like =, in the colour of the other lines */
+.hit { fill: transparent; }
+.node { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+.el { outline: none; }
+.el.on .node { fill: var(--accent); stroke: var(--accent); }
+.el.focus .node { stroke-width: 3.4; }
+.el.same .node { stroke: var(--alert); stroke-width: 3; }
+.el.same .lab { fill: var(--alert); }
+.el:focus-visible .node { stroke: var(--accent); stroke-width: 3.4; }
+.lab { font-size: 18px; fill: var(--ink); }
+.obj.editable .frame { cursor: crosshair; }
+.obj.editable .el { cursor: grab; }
+.obj.doomed .frame { fill: color-mix(in srgb, var(--alert) 10%, var(--bg)); } /* about to be removed: a veil, while the pointer is on the cross */
+.el.bad .node, .el.mark .node { stroke: var(--alert); stroke-width: 3; }
+.el.bad .lab, .el.mark .lab { fill: var(--alert); }
+.el.picked .node { stroke: var(--accent); stroke-width: 3.4; fill: color-mix(in srgb, var(--accent) 25%, var(--bg)); }
+.el.doomed .node { stroke: var(--alert); fill: color-mix(in srgb, var(--alert) 25%, var(--bg)); }
+.obj { cursor: grab; }
+.tool { cursor: pointer; }
+.tool > rect:first-child, .tool > circle { fill: var(--bg); stroke: var(--accent); stroke-width: 1.4; }
+.tool text { font: italic 12px var(--serif); fill: var(--accent); }
+.tool path { stroke: var(--accent); stroke-width: 1.3; }
+.tool.pressed > rect:first-child { fill: var(--accent); }
+.tool.pressed text { fill: var(--bg); }
+.tool.pressed:hover > rect:first-child, .tool.pressed:focus-visible > rect:first-child { fill: var(--bg); }
+.tool.pressed:hover text, .tool.pressed:focus-visible text { fill: var(--accent); }
+.tool path.chev { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tool .glyph { fill: var(--bg); stroke: var(--accent); stroke-width: 1.3; }
+.tool:hover > rect:first-child, .tool:hover > circle, .tool:focus-visible > rect:first-child, .tool:focus-visible > circle { fill: var(--accent); }
+.tool:hover text, .tool:focus-visible text { fill: var(--bg); }
+.tool:hover path, .tool:focus-visible path { stroke: var(--bg); }
+.tool:hover .glyph, .tool:focus-visible .glyph { fill: var(--accent); stroke: var(--bg); }
+.examples { cursor: pointer; }
+.examples rect { fill: var(--bg); stroke: var(--rule); stroke-width: 1.2; }
+.examples text { font: 15px var(--sans); fill: var(--muted); }
+.examples:hover rect, .examples:focus-visible rect { stroke: var(--accent); }
+.examples:hover text, .examples:focus-visible text { fill: var(--accent); }
+.frame.flash { animation: flash .5s ease-out; }
+@keyframes flash { from { fill: color-mix(in srgb, var(--accent) 30%, var(--bg)); } }
+@media (prefers-reduced-motion: reduce) { .frame.flash { animation: none; } }
+.del { cursor: pointer; }
+.del circle { fill: var(--bg); stroke: var(--accent); stroke-width: 1.4; }
+.del path { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+.del:hover circle, .del:focus-visible circle { fill: var(--alert); stroke: var(--alert); }
+.del:hover path, .del:focus-visible path { stroke: var(--bg); }
+#surface { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+/* Under a finger: the page is moved by the ground and by the drawings that are not selected; an element, and the
+   selected drawing, are what the finger drags. */
+#surface .el, #surface .obj.sel, #surface .tool { touch-action: none; }
+#surface:focus { outline: none; } /* the surface as a whole is not a control: after a redraw the browser may leave the focus on it */
+.add { cursor: pointer; }
+.add circle { fill: var(--bg); stroke: var(--rule); stroke-width: 1.2; }
+.add path { stroke: var(--muted); stroke-width: 1.6; fill: none; }
+.add:hover circle, .add:focus-visible circle { stroke: var(--accent); }
+.add:hover path, .add:focus-visible path { stroke: var(--accent); }
+
+/* the line of messages: what the app says without being asked. A bar fixed to the bottom of the window, there only
+   when there is something to say: it stays in view while the page scrolls, and nothing moves when it speaks. */
+#status { position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; padding: 0 18px; line-height: 38px; background: var(--wash); border-top: 1px solid var(--rule); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#status:empty { display: none; }
+#status span.said { margin-right: 26px; }
+#status span.said::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 5px; margin-right: 10px; background: var(--alert); }
+#status span.said.info::before { background: var(--muted); }
+#status .marks { cursor: default; }
+#stage { position: relative; }
+#inline { position: absolute; z-index: 5; height: 34px; padding: 0 8px; font: italic 18px var(--serif); color: var(--ink); background: var(--bg); border: 2px solid var(--accent); border-radius: 6px; }
+#inline[hidden], #menu[hidden] { display: none; }
+#menu { position: absolute; z-index: 6; min-width: 150px; padding: 4px; background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); display: grid; }
+#menu button { font: 15px var(--sans); text-align: left; background: none; border: 0; border-radius: 5px; padding: 8px 12px; cursor: pointer; }
+#menu button:hover:not(:disabled), #menu button:focus-visible { background: var(--wash); }
+#menu .head { font: 600 13px var(--sans); color: var(--accent); padding: 8px 12px 2px; margin-top: 4px; border-top: 1px solid var(--rule); }
+#menu button:disabled { color: var(--muted); cursor: default; }
+
+/* arrows */
+.bar button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.arrow { cursor: pointer; outline: none; }
+.arrow .grab { stroke: transparent; stroke-width: 18; }
+.arrow .shaft { stroke: var(--ink); stroke-width: 1.5; }
+.arrow .tip { stroke: var(--ink); stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.arrow .aname { font-size: 20px; fill: var(--ink); }
+.arrow:hover .shaft, .arrow:hover .tip, .arrow:focus-visible .shaft, .arrow:focus-visible .tip { stroke: var(--accent); }
+/* the two arrows of the selected pair look the same: which one is acted on is shown by its cross */
+.arrow.pair .shaft, .arrow.pair .tip { stroke: var(--accent); stroke-width: 2.2; }
+.arrow.pair .aname { fill: var(--accent); }
+.arrow.bad .shaft { stroke: var(--alert); stroke-dasharray: 6 4; }
+.arrow.bad .tip { stroke: var(--alert); }
+.arrow.bad .aname { fill: var(--alert); }
+.arrow.doomed .shaft, .arrow.doomed .tip { stroke: var(--alert); }
+.arrow.doomed .aname { fill: var(--alert); }
+.fibres { pointer-events: none; }
+.fibre path { fill: none; stroke: var(--accent); stroke-width: 1.1; opacity: .38; stroke-linecap: round; }
+.fibres.many .fibre path { opacity: 0; }
+.fibres .fibre.strong path { opacity: 1; stroke-width: 1.8; }
+.fibres .fibre.chosen path { opacity: 1; stroke-width: 1.8; }
+.obj.end .el { cursor: pointer; }
+.arrow.sel .aname { cursor: text; }
+/* names and notes of arrows may lie over lines and frames: a halo keeps them legible */
+.arrow .aname { paint-order: stroke; stroke: var(--wash); stroke-width: 5px; stroke-linejoin: round; }
+.el.ring .node { stroke: var(--accent); stroke-width: 3.4; }
+.band { stroke: var(--accent); stroke-width: 1.2; pointer-events: none; } /* no dashes: they mean an arrow that is not a morphism */
+.obj.target { cursor: crosshair; }
+.obj.target:hover .frame { stroke: var(--accent); stroke-width: 2.4; }
+.making .obj:not(.target), .making .half { cursor: default; }
+
+/* properties: a floating panel, not modal, moved by its bar */
+#props { position: fixed; right: 16px; bottom: 54px; z-index: 8; width: min(560px, calc(100vw - 32px)); max-height: 70vh; overflow-y: auto; background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 8px 28px rgba(0, 0, 0, .18); }
+#props[hidden] { display: none; }
+#props-bar { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 4px 14px; border-bottom: 1px solid var(--rule); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; position: sticky; top: 0; background: var(--bg); }
+#props-bar h2 { font: 600 13px var(--sans); color: var(--accent); margin: 0; }
+#props-close { font: 22px/1 var(--sans); background: none; border: 0; border-radius: 6px; width: 36px; height: 36px; cursor: pointer; color: var(--muted); }
+#props-close:hover { color: var(--ink); background: var(--wash); }
+#props table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+#props th { text-align: left; font-weight: 400; font: 17px var(--serif); padding: 8px 8px 5px 4px; border-bottom: 1px solid var(--ink); }
+#props td { padding: 7px 8px 7px 4px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+#props tr:last-child td { border-bottom: 0; }
+#props td.marks span { cursor: default; }
+#props col.drop { width: 38px; }
+#props th:first-child, #props td:first-child { padding-left: 14px; }
+#props td.drop { padding: 3px 4px 0 0; text-align: right; }
+#props td.drop button { font: 18px/1 var(--sans); width: 30px; height: 30px; background: none; border: 0; border-radius: 6px; color: var(--muted); cursor: pointer; }
+#props td.drop button:hover, #props td.drop button:focus-visible { color: var(--alert); background: var(--wash); }
+#props .more { padding: 8px 12px 10px; border-top: 1px solid var(--rule); }
+#props select { font: 15px var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; min-height: 34px; padding: 0 8px; max-width: 100%; cursor: pointer; }
+#props .tally { display: flex; align-items: baseline; gap: 10px; }
+#props .tally + .tally { margin-top: 6px; }
+#props .tally .steps { display: inline-flex; gap: 4px; flex: none; align-self: center; }
+#props button.step { width: 28px; height: 28px; background: var(--bg); border: 1px solid var(--accent); border-radius: 14px; color: var(--accent); cursor: pointer; padding: 0; display: inline-grid; place-items: center; }
+#props button.step svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#props button.step:hover:not(:disabled), #props button.step:focus-visible { background: var(--accent); color: var(--bg); }
+#props button.step:disabled { opacity: .35; cursor: default; }
+#props .stopped { color: var(--alert); }
+#props .ans { display: flex; align-items: baseline; gap: 8px; } /* a long answer wraps beside its sign, not under it */
+#props .sign { width: 14px; height: 14px; flex: none; align-self: flex-start; margin-top: 4px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#props .sign.yes { stroke: var(--accent); }
+#props .sign.no { stroke: var(--alert); }
+
+/* library */
+.veil { position: fixed; inset: 0; background: color-mix(in srgb, var(--ink) 25%, transparent); display: grid; place-items: center; padding: 16px; z-index: 10; }
+.veil[hidden] { display: none; }
+.veil .panel { background: var(--bg); border-radius: 10px; padding: 16px 20px 20px; width: min(560px, 100%); max-height: 86vh; overflow-y: auto; box-shadow: 0 12px 40px rgba(0, 0, 0, .25); }
+#library header, #about header { display: flex; justify-content: space-between; align-items: center; }
+#library h2, #about h2 { font: 600 15px var(--sans); margin: 0; }
+#library h3 { font: 600 13px var(--sans); color: var(--muted); margin: 14px 0 8px; }
+#library-close, #about-close { font: 15px var(--sans); background: none; border: 1px solid var(--rule); border-radius: 6px; min-height: 36px; padding: 0 12px; cursor: pointer; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.item { border: 1px solid var(--rule); background: var(--bg); border-radius: 8px; padding: 8px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font: 13px/1.25 var(--sans); text-align: center; }
+.item:hover:not([disabled]) { border-color: var(--accent); }
+.item[disabled] { opacity: .45; cursor: default; }
+.item .math { font: 15px var(--serif); }
+.item small { color: var(--muted); }
+.mini circle { fill: var(--ink); }
+.mini .pencil { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+.veil .panel.small { width: min(420px, 100%); padding: 20px; }
+#ask-text { margin: 0 0 16px; }
+#ask .row { display: flex; justify-content: flex-end; gap: 8px; }
+#ask button { font: 15px var(--sans); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; min-height: 38px; padding: 0 14px; cursor: pointer; }
+#ask-yes { border-color: var(--alert); color: var(--alert); }
+
+#props button.show { font: 13px var(--sans); color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 5px; padding: 2px 8px; margin: 4px 0 0 22px; cursor: pointer; }
+#props button.show:hover, #props button.show:focus-visible { border-color: var(--accent); }
+#ask-yes.plain { color: var(--accent); border-color: var(--accent); } /* to save is not to lose anything */
+
+/* Narrow screens: the bar takes less room. (The surface is scaled to the width: on a telephone it is small.) */
+@media (max-width: 600px) {
+  h1 { font-size: 20px; flex-basis: 100%; }
+  .bar button { font-size: 15px; min-height: 38px; padding: 0 12px; }
+}
+
+/* the small drawings: one size at a time */
+.sizes { display: flex; gap: 6px; margin: 4px 0 14px; }
+.sizes button { font: 15px var(--sans); min-width: 40px; min-height: 36px; padding: 0 12px; background: var(--bg); border: 1px solid var(--rule); border-radius: 18px; cursor: pointer; }
+.sizes button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+#library .panel { width: min(760px, 100%); } /* room for six small drawings in a row */
+
+/* about */
+#about .panel { width: min(520px, 100%); }
+#about h2 { font-size: 20px; }
+#about p { margin: 10px 0 0; }
+#about .version, #about .small { color: var(--muted); font-size: 13px; }
+#about .version { margin-top: 2px; }
+#about a { color: var(--accent); }

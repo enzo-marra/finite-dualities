@@ -1,0 +1,19 @@
+1 making: targets 1 origin 1
+  band visible
+  arrows [ 'f', 'f *' ] selected 1 connectors 2 6 says ""
+2 on a point of P: ringed 1 on in Pre[P,2] 3 on in Pre[Q,2] 1 strong 1
+  on a part of Q: ringed 1 its extension 1 pulled back on P 0
+  on a point of Q: its fibre, ringed 3
+3 image selected: [ 'f *' ] drawings selected 0
+  after Escape: selected 0
+4 dragged: [ 'f', 'f *', 'g', 'g *' ] making still 0
+  given up: targets 0 arrows 4
+5 P -> Alg[L,2]: [ 'f', 'f *', 'g', 'g *', 'h', 'h *' ] images 3
+6 no homomorphism: There is no homomorphism from M to L. | arrows 6
+7 removed one: [ 'g', 'g *', 'h', 'h *' ]
+  undo: [ 'f', 'f *', 'g', 'g *', 'h', 'h *' ]
+8 a point added to P: arrows [ 'f', 'g', 'g *', 'h' ] not arrows 2
+  it says: There is no homomorphism from M to L.The arrow f is not defined on one element marked 1
+  the row would go with 6 arrows drawn
+  P removed: arrows []
+errors []

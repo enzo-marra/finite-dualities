@@ -1,0 +1,19 @@
+1 the menu of an authored drawing [
+  'Copy',
+  'Paste here',
+  'Arrow from here',
+  'Show the unit',
+  'Properties',
+  'Remove'
+]
+2 the unit of the pentagon [["Alg𝜆​[L,2]","L","Alg𝜆​[L,2]","Pre[Alg𝜆​[L,2],2]"],["𝜁L​","𝜁*L​"]]
+3 the panel 𝜁*L : Alg𝜆[L,2] → Alg𝜆[L,2] 𝜁L : L → Pre[Alg𝜆[L,2],2] Monotone map 2 of 4, from Alg𝜆[L,2] to Alg𝜆[L,2] Homomorphism 2 of 4, from L to Pre[Alg𝜆[L,2],2] Is surjective Is injective × Reflects the order Is surjective ×
+4 messages 
+5 the panel of the object Alg𝜆[L,2] L Is a poset Is distributive: c ∧ (a ∨ b) = c, but (c ∧ a) ∨ (c ∧ b) = a × Is discrete Is Boolean × The unit is an isomorphism The unit is an isomorphism: it identifies a, c Show ×
+6 asked again: rows 2 arrows 2
+7 the menu of an image [ 'Copy', 'Paste here', 'Arrow from here', 'Properties', 'Remove' ]
+8 an element removed [["Alg𝜆​[L,2]","Pre[Alg𝜆​[L,2],2]","Alg𝜆​[L,2]","L"],["𝜁L​","𝜁*L​"]] | 
+9 after a step ["f","f *"]
+10 the pentagon removed: rows 0 arrows 0
+11 a preorder [["Alg𝜆​[L,2]","L","Alg𝜆​[L,2]","Pre[Alg𝜆​[L,2],2]","P","Pre[P,2]","Alg𝜆​[Pre[P,2],2]","Pre[P,2]"],["𝜁L​","𝜁*L​","𝜂P​","𝜂*P​"]]
+errors []

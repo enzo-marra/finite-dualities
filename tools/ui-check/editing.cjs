@@ -1,0 +1,20 @@
+// A walk through the interface in a headless Chrome, with no network. See tools/ui-check/README.md.
+const { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
+(async () => { const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox'] });
+  const p = await b.newPage({ viewport: { width: 1180, height: 1000 } }); await p.addInitScript(() => { if (!localStorage.getItem('finite-dualities:diagram')) localStorage.setItem('finite-dualities:diagram', '{"format":"finite-dualities","version":1,"app":"test","objects":[],"arrows":[]}'); }); const errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  await p.goto('file://' + require('node:path').resolve(__dirname, '../../dist/index.html')); await p.waitForTimeout(200);
+  await p.locator('.add[data-side=points]').click(); await p.waitForTimeout(500);
+  const f = await p.locator('.obj.sel .frame').boundingBox();
+  await p.mouse.click(f.x + 120, f.y + 220); await p.waitForTimeout(350); await p.mouse.click(f.x + 60, f.y + 110); await p.waitForTimeout(350); await p.mouse.click(f.x + 180, f.y + 110); await p.waitForTimeout(350);
+  const n = i => p.locator(`.obj.sel .el[data-e="${i}"] .node`);
+  await n(0).click(); await p.waitForTimeout(350); await n(1).click(); await p.waitForTimeout(350); await n(1).click(); await p.waitForTimeout(350); await n(2).click(); await p.waitForTimeout(350);
+  await p.click('#props-toggle'); await p.waitForTimeout(100);
+  console.log('elements', await p.locator('.obj.authored .el').count(), 'image', await p.locator('.obj.computed .el').count(), '|', (await p.textContent('#props-body')).replace(/\s+/g, ' '));
+  await p.click('#props-close');
+  await p.locator('.tool.lbl').click(); await p.waitForTimeout(100); console.log('labels', await p.locator('.obj.authored .lab').allTextContents());
+  await n(0).dblclick(); await p.waitForTimeout(100); await p.keyboard.type('x'); await p.keyboard.press('Enter'); await p.waitForTimeout(100); console.log('labels', await p.locator('.obj.authored .lab').allTextContents());
+  await p.keyboard.press('Control+c'); await p.mouse.move(f.x + f.width + 500, f.y + 500); await p.keyboard.press('Control+v'); await p.waitForTimeout(100);
+  console.log('paste over the other half ground:', await p.locator('.title').allTextContents());
+  await p.keyboard.press('Control+z'); await p.keyboard.press('Control+z'); console.log('after 2 undo: rows', await p.locator('.obj.authored').count(), 'labels', await p.locator('.obj.authored .lab').allTextContents());
+  console.log('errors', errs); await b.close(); process.exit(errs.length ? 1 : 0); })();
