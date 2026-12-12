@@ -6,12 +6,7 @@ only if the promise below is broken.
 **The promise.** Every version 1.y opens the files saved by every earlier
 version 1.x. The format of the files has a number of its own (now 1).
 
-## 1.0.0-rc.1 — 12 December 2026
-
-A candidate for 1.0.0, put out to be tried on more browsers and devices.
-What is in it is listed under 1.0.0, below.
-
-## 1.0.0 — not yet released
+## 1.0.0 — 12 December 2026
 
 The first version.
 
@@ -27,3 +22,8 @@ The first version.
 - The unit of an object, on request, as an arrow into its bidual.
 - The diagram is kept by the browser, saved to a file and opened from one.
 - Format of the files: 1.
+
+## 1.0.0-rc.1 — 12 December 2026
+
+A candidate for 1.0.0, put out to be tried on more browsers and devices: the
+same app.

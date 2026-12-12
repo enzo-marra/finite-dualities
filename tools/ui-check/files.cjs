@@ -25,7 +25,7 @@ const { chromium } = require(process.env.PLAYWRIGHT); const fs = require('fs'); 
   await p.locator('.obj.authored .frame').last().click({ position: { x: 20, y: 70 } }); await p.waitForTimeout(100); await p.keyboard.press('Delete'); await p.waitForTimeout(100);
   await file('New'); await p.locator('#ask-other').click(); await p.waitForTimeout(100); console.log('6g do not save', await count()); await p.keyboard.press('Control+z'); await p.waitForTimeout(100);
   const [dl] = await Promise.all([p.waitForEvent('download'), file('Save')]); const saved = path.join(os.tmpdir(), 'fd-saved.json'); await dl.saveAs(saved);
-  const text = fs.readFileSync(saved, 'utf8'); console.log('7 saved as', dl.suggestedFilename(), text.length, 'characters;', JSON.parse(text).objects.length, 'objects');
+  const text = fs.readFileSync(saved, 'utf8'); console.log('7 saved as', dl.suggestedFilename(), text.length - JSON.stringify(JSON.parse(text).app).length, 'characters besides the version;', JSON.parse(text).objects.length, 'objects');
   await file('New'); await p.locator('#file-open').setInputFiles(saved); await p.waitForTimeout(300); console.log('8 opened again', await count());
   await p.reload(); await p.waitForTimeout(300); console.log('9 after a reload, kept', await count());
   const bad = path.join(os.tmpdir(), 'fd-bad.json'); fs.writeFileSync(bad, '{"hello":1}'); await p.locator('#file-open').setInputFiles(bad); await p.waitForTimeout(300);

@@ -17,10 +17,11 @@ it is open. The diagram is kept by your browser, and can be saved to a file.
 
 ## Use it
 
-Open `index.html` in a browser, or build it from the sources (below). There
-are no instructions on the screen: every control is a button, a menu of the
-right mouse button, or a gesture on the drawings (click to add an element,
-click two elements to join or separate them, drag to move).
+Open <https://dualities.vincenzomarra.com> in a browser. Or open `index.html`
+from this repository, or build it from the sources (below). There are no
+instructions on the screen: every control is a button, a menu of the right
+mouse button, or a gesture on the drawings (click to add an element, click
+two elements to join or separate them, drag to move).
 
 ## What to expect
 

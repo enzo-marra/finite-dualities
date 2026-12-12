@@ -2195,7 +2195,7 @@ function redo()       { const d = future.pop(); if (!d) return; past.push(doc); 
 // The diagram is kept by the browser at every change, and found again at the next visit; it is saved to a file and
 // opened from one. Both are the same text (doc/file.ts). What is not of the document is not kept: the selection,
 // the panel, what can be undone.
-const APP_VERSION = '1.0.0-rc.1', KEPT = 'finite-dualities:diagram', UNSAVED = 'finite-dualities:unsaved';
+const APP_VERSION = '1.0.0', KEPT = 'finite-dualities:diagram', UNSAVED = 'finite-dualities:unsaved';
 let keeps = true; // false once the browser has refused to keep the diagram: it is said once
 // The states of the diagram that are in a file (saved, or opened): while the present one is one of them, nothing
 // would be lost with it. (Going back to one with Undo counts.) The browser remembers whether it was, for the next visit.
