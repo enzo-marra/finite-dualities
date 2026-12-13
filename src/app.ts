@@ -150,7 +150,7 @@ function openAbout(): void {
   $<HTMLElement>('#about-body').innerHTML =
     `<p class="version">Version ${APP_VERSION}</p>` +
     `<p>${thtml(['Finite preorders and finite lattices, and the two functors between them: ', m(parse('Pre[–,2]')), ' and ', m([{ k: 'sub', base: { k: 'c', s: 'Alg' }, x: '\u{1D706}' }, '[–,2]']), '.'])}</p>` +
-    '<p>Designed by Vincenzo Marra. Implemented with Claude (Anthropic) and Cursor (Anysphere).</p>' +
+    '<p>Designed by <a href="https://vincenzomarra.com/" target="_blank" rel="noopener">Vincenzo Marra</a>. Implemented with Claude (Anthropic) and Cursor (Anysphere).</p>' +
     '<p>Free software, under the MIT licence.<br>Sources: <a href="https://github.com/enzo-marra/finite-dualities" target="_blank" rel="noopener">github.com/enzo-marra/finite-dualities</a></p>' +
     '<p class="small">Set in TeX Gyre Bonum and Fira Sans.</p>';
   about.hidden = false; $<HTMLElement>('#about-close').focus();

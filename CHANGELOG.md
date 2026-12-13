@@ -6,6 +6,11 @@ only if the promise below is broken.
 **The promise.** Every version 1.y opens the files saved by every earlier
 version 1.x. The format of the files has a number of its own (now 1).
 
+## 1.0.1 — 13 December 2026
+
+- About: the author's name is a link to his home page, vincenzomarra.com.
+- Format of the files: 1.
+
 ## 1.0.0 — 12 December 2026
 
 The first version.
